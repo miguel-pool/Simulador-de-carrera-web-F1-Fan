@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./src/output.css" rel="stylesheet">
+  <link rel="shortcut icon" href="public/racing_icon.svg"type="image/x-icon">
+</head>
+<body class="bg-zinc-800">
+<div id = "menu-inicial">
+  <h2 class="font-bold text-center p-3 md:pb-12 text-4xl text-emerald-600 text-shadow-sm py-25">SIMULADOR CARRERA F1</h2>
+
+  <main  class="flex flex-col lg:flex-row gap-48 px-4 md:px-10 max-w-7xl mx-auto items-stretch w-full">
+      <section class="w-full lg:w-3/5 gap-6 font-bold text-3xl">
+
+          <h2 class="font-bold text-center p-3 md:pb-12 text-4xl text-emerald-600 text-shadow-sm py-25">Selecciona la nacionalidad del piloto</h2>
+          <article class="bg-slate-800 border border-cyan-200 p-6 rounded-lg shadow-md flex flex-col gap-4">
+            
+            <button id="btn-america" class="bg-slate-300 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-slate-600 transition-colors duration-300 overflow-hidden relative">
+              <img src="./public/america.svg" class="absolute inset-0 m-auto w-20 h-20 opacity-20">
+              <p class="relative z-10 font-bold text-3xl">AMERICA</p>
+            </button>
+
+            <button id="btn-africa" class="bg-slate-300 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-slate-600 transition-colors duration-300 relative">
+              <img src="./public/africa.svg" class="absolute inset-0 m-auto w-20 h-20 opacity-20">
+              <p class="relative z-10 font-bold text-3xl">AFRICA</p>
+            </button>
+
+            <button id="btn-asia" class="bg-slate-300 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-slate-600 transition-colors duration-300 relative">
+            <img src="./public/asia.svg" class="absolute inset-0 m-auto w-20 h-20 opacity-20">
+              <p class="relative z-10 font-bold text-3xl">ASIA</p>
+            </button>
+
+            <button id="btn-europa" class="bg-slate-300 text-white leading-relaxed rounded-lg shadow-md  w-full py-10 cursor-pointer hover:bg-slate-600 transition-colors duration-300 relative">
+              <img src="./public/europa.svg" class="absolute inset-0 m-auto w-20 h-20 opacity-20">
+              <p class="relative z-10 font-bold text-3xl">EUROPA</p>
+            </button>
+
+            <button id="btn-oceania" class="bg-slate-300 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-slate-600 transition-colors duration-300 relative">
+              <img src="./public/oceania.svg" class="absolute inset-0 m-auto w-20 h-20 opacity-20">
+              <p class="relative z-10 font-bold text-3xl">OCEANIA</p>
+            </button>
+
+
+          </article>
+      </section>
+      
+      <section class="w-full lg:w-3/5  gap-6">
+          <h2 class="font-bold text-center p-3 md:pb-12 text-4xl text-emerald-600 text-shadow-sm py-25">¿Donde comenzaras?</h2>
+
+          <article class="bg-slate-800 border border-cyan-200 p-6 rounded-lg shadow-md flex flex-col gap-4 font-bold text-3xl">
+            
+            <button id = "btn-f1" class="bg-red-500 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-red-900 transition-colors duration-300 hover:text-red-500 relative">
+              <img src="./public/f1.svg" class="absolute inset-0 m-auto w-36 h-36 opacity-20">
+              
+            </button>
+
+            <button id = "btn-f2"class="bg-cyan-500 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-cyan-900 transition-colors duration-300 hover:text-cyan-500 relative">
+              <img src="./public/f2.svg" class="absolute inset-0 m-auto w-36 h-36 opacity-20">
+            </button>
+            
+            <button id = "btn-f3" class="bg-orange-500 text-white leading-relaxed rounded-lg shadow-md w-full py-10 cursor-pointer hover:bg-orange-900 transition-colors duration-300 hover:text-orange-400 relative">
+              <img src="./public/f3.svg" class="absolute inset-0 m-auto w-36 h-36 opacity-20">
+            </button>
+          </article>
+      </section>
+
+      
+  </main>
+
+<div class="menu-inicial">
+  <div class="md:flex flex-col md:items-center md:justify-center py-10">
+      <button id="btn-simular" class="bg-slate-500 text-white leading-relaxed rounded-lg shadow-md w-1/2 font-bold text-3xl hover:bg-slate-900 transition-colors duration-300 hover:text-slate-400 cursor-pointer relative">
+          <img src="./public/champios.svg" class="absolute inset-0 m-auto w-12 h-12 opacity-20">
+          Simular
+      </button>
+  </div>
+</div>
+</div>
+
+<div id="pantalla-carrera" style="display: none;" class="max-w-7xl mx-auto px-4 py-10 text-white w-full">
+  <h2 class="text-4xl md:text-6xl font-bold text-center text-emerald-500 mb-20 tracking-widest">TU CARRERA</h2>
+      
+    <div class="flex flex-col md:flex-row gap-8 items-stretch">
+          
+      <section class="w-full md:w-1/4 bg-slate-800 border-2 border-emerald-500/50 p-6 rounded-xl shadow-lg">
+        <h3 class="text-2xl font-bold text-center text-emerald-400 mb-6">HISTORIAL FICHAJES</h3>
+        <div id="contenedor-historial" class="flex flex-wrap gap-4 h-96 overflow-y-auto items-center">
+
+        </div>
+      </section>
+
+      <section class="w-full md:w-3/4 flex flex-col gap-6">
+        <div class="bg-slate-800 border-2 border-cyan-500/50 p-6 rounded-xl shadow-lg">
+          <h3 class="text-2xl font-bold text-center text-cyan-400 mb-6">DATOS DEL PILOTO</h3>
+
+          <div class="flex flex-col md:flex-row justify-center gap-6">
+            <p class="bg-slate-400 rounded-xl p-4 text-center font-bold w-full">Edad: <span id="dato-edad" class="text-white">19</span></p>
+            <p class="bg-slate-400 rounded-xl p-4 text-center font-bold w-full">Media: <span id="dato-media" class="text-white">0</span></p>
+            <p class="bg-slate-400 rounded-xl p-4 text-center font-bold w-full">Valor: <span id="dato-valor" class="text-white">0</span></p>
+          </div>
+        </div>
+              
+        <div class="bg-slate-800 border-2 border-red-500/50 p-6 rounded-xl shadow-lg flex flex-col gap-6">
+
+          <h3 class="text-2xl font-bold text-center text-red-400 mb-12 ">OFERTAS DE EQUIPOS</h3>
+          <div class="flex flex-col gap-4">
+            <button id="btn-oferta-1" class="flex flex-1 items-center justify-between bg-red-500 text-white rounded-lg shadow-md w-full py-4 px-6 cursor-pointer hover:bg-red-900 transition-colors duration-300 relative">
+              <img id="img-oferta-1"  class="w-12 h-12 mr-4">
+              <span id="texto-oferta-1" class="text-white font-bold">Equipo 1</span>
+              <p id="valor-oferta-1" class="text-gray-200">Valor: 0M</p>
+            </button>
+
+            <button id="btn-oferta-2" class="flex flex-1 items-center justify-between bg-red-500 text-white rounded-lg shadow-md w-full py-4 px-6 cursor-pointer hover:bg-red-900 transition-colors duration-300 relative">
+              <img id="img-oferta-2" class="w-12 h-12 mr-4">
+              <span id="texto-oferta-2" class="text-white font-bold">Equipo 2</span>
+              <p id="valor-oferta-2" class="text-gray-200">Valor: 0M</p>
+            </button>
+
+            <button id="btn-oferta-3" class="flex flex-1 items-center justify-between bg-red-500 text-white rounded-lg shadow-md w-full py-4 px-6 cursor-pointer hover:bg-red-900 transition-colors duration-300 relative">
+              <img id="img-oferta-3" class="w-12 h-12 mr-4">
+              <span id="texto-oferta-3" class="text-white font-bold">Equipo 3</span>
+              <p id="valor-oferta-3" class="text-gray-200">Valor: 0M</p>
+            </button>
+
+            <button id="btn-oferta-4" class="flex flex-1 items-center justify-between bg-red-500 text-white rounded-lg shadow-md w-full py-4 px-6 cursor-pointer hover:bg-red-900 transition-colors duration-300 relative">
+              <img id="img-oferta-4" class="w-12 h-12 mr-4">
+              <span id = "texto-oferta-4" class="text-white font-bold">Mantenerte en el equipo actual</span>
+              <p class="text-gray-200">Valor: Mismo</p>
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-estadisticas" class="w-full mt-8 bg-slate-800 border-2 border-yellow-500/50 p-6 rounded-xl shadow-lg hidden">
+          <h3 class="text-2xl font-bold text-center text-yellow-400 mb-6 uppercase tracking-widest">Rendimiento de Temporada</h3>
+          <div class="flex flex-col md:flex-row justify-around gap-6 text-center">
+            <p class="text-xl font-bold text-gray-300">Poles: <span id="stat-poles" class="text-white text-3xl block mt-2">0</span></p>
+            <p class="text-xl font-bold text-gray-300">Podios: <span id="stat-podios" class="text-white text-3xl block mt-2">0</span></p>
+            <p class="text-xl font-bold text-gray-300">Victorias: <span id="stat-victorias" class="text-white text-3xl block mt-2">0</span></p>
+          </div>
+        </div>
+
+
+      </section>
+
+    </div>
+
+    
+</div>
+<script src="JS/simular.js"></script>
+</body>
+</html>

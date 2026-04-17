@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  
+  <g fill="black">
+    <!-- Barra izquierda -->
+    <polygon points="20,20 70,20 90,180 40,180"/>
+    
+    <!-- Barra derecha -->
+    <polygon points="130,20 180,20 160,180 110,180"/>
+    
+    <!-- Barra central -->
+    <polygon points="70,80 130,80 120,120 80,120"/>
+  </g>
+
+</svg>
